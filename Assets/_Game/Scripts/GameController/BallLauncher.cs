@@ -6,6 +6,7 @@ public class BallLauncher : MonoBehaviour
     [SerializeField] private GameObject LaunchPoint;
     [SerializeField] private InputHandler _input;
     [SerializeField] private BallObject _ballObjectPrefab;
+    [SerializeField] private BallManager _ballManager;
 
     [Header("Launch Settings")]
     [SerializeField] private float launchSpeed = 15f;
@@ -32,6 +33,12 @@ public class BallLauncher : MonoBehaviour
     {
         if (LaunchPoint == null || _ballObjectPrefab == null) return;
 
+        // Prevent launching if there are no balls left in the manager
+        if (_ballManager != null && !_ballManager.HasBalls())
+        {
+            return;
+        }
+
         // 1. Spawn at LaunchPoint's position and rotation
         Vector3 spawnPosition = LaunchPoint.transform.position;
         spawnPosition.z = 0f;
@@ -50,6 +57,12 @@ public class BallLauncher : MonoBehaviour
         else
         {
             Debug.LogWarning("BallObject prefab is missing a Rigidbody2D component!");
+        }
+
+        // 4. Remove a ball from BallManager after launching
+        if (_ballManager != null)
+        {
+            _ballManager.ConsumeBall();
         }
     }
 }

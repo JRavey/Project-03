@@ -23,7 +23,9 @@ public class GameHUDController : MonoBehaviour
     {
         DisableAllDisplays();
         _gameplayHUDVisualTree.style.display = DisplayStyle.Flex;
+        RefreshBallView();
     }
+
     private void DisableAllDisplays()
     {
         _endMenuVisualTree.style.display = DisplayStyle.None;
@@ -48,9 +50,16 @@ public class GameHUDController : MonoBehaviour
         _ballView.makeItem = () => new Image();
         _ballView.bindItem = (VisualElement element, int index) =>
         {
-            (element as Image).sprite = _gameController.BallManager.gameBalls[index]._data.Visuals;
+            if (element is Image img && _gameController != null && _gameController.BallManager != null)
+            {
+                var balls = _gameController.BallManager.gameBalls;
+                img.sprite = (index >= 0 && index < balls.Count) ? balls[index]._data.Visuals : null;
+            }
         };
-        _ballView.itemsSource = _gameController.BallManager.gameBalls;
+        if (_gameController != null && _gameController.BallManager != null)
+        {
+            _ballView.itemsSource = _gameController.BallManager.gameBalls;
+        }
         _ballView.Rebuild();
     }
 
@@ -60,6 +69,11 @@ public class GameHUDController : MonoBehaviour
         _toMainMenuButton.RegisterCallback<ClickEvent>(OnMainMenuButtonClick);
 
         GameScore.OnScored += UpdateScoreDisplay;
+
+        if (_gameController != null && _gameController.BallManager != null)
+        {
+            _gameController.BallManager.OnBallsChanged += RefreshBallView;
+        }
     }
 
     private void OnDisable()
@@ -68,6 +82,22 @@ public class GameHUDController : MonoBehaviour
         _toMainMenuButton.UnregisterCallback<ClickEvent>(OnMainMenuButtonClick);
 
         GameScore.OnScored -= UpdateScoreDisplay;
+
+        if (_gameController != null && _gameController.BallManager != null)
+        {
+            _gameController.BallManager.OnBallsChanged -= RefreshBallView;
+        }
+    }
+
+    private void RefreshBallView()
+    {
+        if (_ballView == null || _gameController == null || _gameController.BallManager == null)
+        {
+            return;
+        }
+
+        _ballView.itemsSource = _gameController.BallManager.gameBalls;
+        _ballView.Rebuild();
     }
 
     public void DisplayGameEndedMenu()
