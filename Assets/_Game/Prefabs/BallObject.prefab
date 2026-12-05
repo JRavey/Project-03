@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7488752907644229889}
   - component: {fileID: 5741183065547503798}
   - component: {fileID: -7499651454224526780}
+  - component: {fileID: 4022620292538895545}
   m_Layer: 0
   m_Name: BallObject
   m_TagString: Ball
@@ -169,3 +170,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b56e1d754e58064cb0bfde65ce524c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallObject
+--- !u!114 &4022620292538895545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4523195815804453574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 595853d354ef5dd40b3ec939e45cd0e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ball
+  _data: {fileID: 11400000, guid: ca670ac9d6ce3764da1cdfb3afa64a5e, type: 2}

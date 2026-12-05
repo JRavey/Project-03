@@ -661,9 +661,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallManager
   gameBalls:
-  - {fileID: 5966541526987075584, guid: 578076ae76f58c34f9b4c94ada413269, type: 3}
-  - {fileID: 5966541526987075584, guid: 578076ae76f58c34f9b4c94ada413269, type: 3}
-  - {fileID: 5966541526987075584, guid: 578076ae76f58c34f9b4c94ada413269, type: 3}
+  - {fileID: 4022620292538895545, guid: 25db5555342e6174e8557cdec9200611, type: 3}
+  - {fileID: 474468753742769737, guid: db993d7f5db19944ea0b5018958c28e5, type: 3}
+  - {fileID: 6316390936292000832, guid: 79d89987a81e0de4e9eb3940744e5848, type: 3}
 --- !u!114 &687933243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -678,7 +678,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BallLauncher
   LaunchPoint: {fileID: 541806295}
   _input: {fileID: 449960953}
-  _ballObjectPrefab: {fileID: -7499651454224526780, guid: 25db5555342e6174e8557cdec9200611, type: 3}
   _ballManager: {fileID: 687933242}
   launchSpeed: -15
   useUpAxis: 1

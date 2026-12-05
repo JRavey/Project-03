@@ -14,6 +14,16 @@ public class BallManager : MonoBehaviour
         return gameBalls != null && gameBalls.Count > 0;
     }
 
+    public Ball PeekNextBall()
+    {
+        if (!HasBalls())
+        {
+            return null;
+        }
+
+        return gameBalls[0];
+    }
+
     public bool ConsumeBall()
     {
         if (!HasBalls())

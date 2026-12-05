@@ -5,7 +5,6 @@ public class BallLauncher : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameObject LaunchPoint;
     [SerializeField] private InputHandler _input;
-    [SerializeField] private BallObject _ballObjectPrefab;
     [SerializeField] private BallManager _ballManager;
 
     [Header("Launch Settings")]
@@ -31,11 +30,17 @@ public class BallLauncher : MonoBehaviour
 
     public void InitializeBall(Vector2 touchEndPosition)
     {
-        if (LaunchPoint == null || _ballObjectPrefab == null) return;
-
-        // Prevent launching if there are no balls left in the manager
-        if (_ballManager != null && !_ballManager.HasBalls())
+        if (LaunchPoint == null || _ballManager == null || !_ballManager.HasBalls())
         {
+            return;
+        }
+
+        // Read the next Ball prefab from BallManager before consuming it
+        Ball nextBallPrefab = _ballManager.PeekNextBall();
+        if (nextBallPrefab == null)
+        {
+            Debug.LogWarning("Next entry in BallManager.gameBalls is null.");
+            _ballManager.ConsumeBall();
             return;
         }
 
@@ -43,26 +48,28 @@ public class BallLauncher : MonoBehaviour
         Vector3 spawnPosition = LaunchPoint.transform.position;
         spawnPosition.z = 0f;
 
-        BallObject newBall = Instantiate(_ballObjectPrefab, spawnPosition, LaunchPoint.transform.rotation);
+        Ball spawnedBall = Instantiate(nextBallPrefab, spawnPosition, LaunchPoint.transform.rotation);
+
+        // Optional: access BallObject if your prefab has both Ball and BallObject
+        if (spawnedBall.TryGetComponent<BallObject>(out BallObject ballObject))
+        {
+            // Configure BallObject here if needed (e.g., ballObject.Initialize(spawnedBall._data))
+        }
 
         // 2. Determine the forward direction based on your LaunchPoint's local axis
         Vector2 launchDirection = useUpAxis ? LaunchPoint.transform.up : LaunchPoint.transform.right;
 
-        // 3. Apply velocity to the ball's Rigidbody2D
-        if (newBall.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb))
+        // 3. Apply velocity to the spawned ball's Rigidbody2D
+        if (spawnedBall.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb))
         {
             rb.linearVelocity = launchDirection * launchSpeed;
-            // Note: If using an older Unity version prior to Unity 6, use: rb.velocity = launchDirection * launchSpeed;
         }
         else
         {
-            Debug.LogWarning("BallObject prefab is missing a Rigidbody2D component!");
+            Debug.LogWarning("Spawned Ball prefab is missing a Rigidbody2D component!", spawnedBall);
         }
 
-        // 4. Remove a ball from BallManager after launching
-        if (_ballManager != null)
-        {
-            _ballManager.ConsumeBall();
-        }
+        // 4. Remove the launched ball from BallManager
+        _ballManager.ConsumeBall();
     }
 }
