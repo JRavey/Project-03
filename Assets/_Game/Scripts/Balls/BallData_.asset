@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BallsData
   <Visuals>k__BackingField: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   <Name>k__BackingField: default
-  <Damage>k__BackingField: 3
+  <Damage>k__BackingField: 2
   <PhysicsMaterial>k__BackingField: {fileID: 6200000, guid: 8734c42bdd6c6fc49bd0ce7443f175f7, type: 2}

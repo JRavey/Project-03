@@ -9,10 +9,14 @@ public class Ball : MonoBehaviour
     private Collider2D ballCollider;
     private PhysicsMaterial2D runtimeMaterial;
 
+    public float damage;
+
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         ballCollider = GetComponent<Collider2D>();
+
+        damage = _data.Damage;
     }
 
     private void Start()
