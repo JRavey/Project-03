@@ -25,6 +25,8 @@ public class Ball : MonoBehaviour
 
     public float damage;
     public float health;
+    private AudioClip hitSFX;
+    private AudioClip destorySFX;
 
     private void Awake()
     {
@@ -32,6 +34,8 @@ public class Ball : MonoBehaviour
         ballCollider = GetComponent<Collider2D>();
         rb = GetComponent<Rigidbody2D>();
 
+        hitSFX = _data.HitSFX;
+        destorySFX = _data.DestorySFX;
         damage = _data.Damage;
         health = _data.Health;
         _lastPosition = rb.position;
@@ -131,8 +135,14 @@ public class Ball : MonoBehaviour
         runtimeMaterial.friction = friction;
     }
 
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        AudioSource.PlayClipAtPoint(hitSFX, transform.position, 1);
+    }
+
     private void OnDestroy()
     {
+        AudioSource.PlayClipAtPoint(destorySFX, transform.position, .5f);
         if (runtimeMaterial != null)
         {
             Destroy(runtimeMaterial);

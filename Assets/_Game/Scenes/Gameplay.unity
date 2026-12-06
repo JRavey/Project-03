@@ -904,6 +904,7 @@ MonoBehaviour:
   _ballManager: {fileID: 687933242}
   launchSpeed: -15
   useUpAxis: 1
+  launchSFX: {fileID: 8300000, guid: 6b13288c8e304b64ab7bef654310eee2, type: 3}
 --- !u!1 &727118434
 GameObject:
   m_ObjectHideFlags: 0

@@ -17,3 +17,5 @@ MonoBehaviour:
   <Damage>k__BackingField: 1
   <Health>k__BackingField: 1
   <PhysicsMaterial>k__BackingField: {fileID: 6200000, guid: 2aeede8d94f573e45bc221d04d04ae94, type: 2}
+  HitSFX: {fileID: 8300000, guid: 7ef9166a692618642b81cdd85fbe5696, type: 3}
+  DestorySFX: {fileID: 8300000, guid: 1b7a2e7fe788ed94a9805cb554070aff, type: 3}

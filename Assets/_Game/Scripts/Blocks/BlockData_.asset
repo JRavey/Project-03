@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: BlockData_
   m_EditorClassIdentifier: Assembly-CSharp::BlocksData
   <Health>k__BackingField: 2
+  <Points>k__BackingField: 200
+  <BreakSFX>k__BackingField: {fileID: 8300000, guid: 1759eead4c2a0754588cbb8122d39b77, type: 3}

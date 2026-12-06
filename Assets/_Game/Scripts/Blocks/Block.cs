@@ -11,6 +11,7 @@ public class Block : MonoBehaviour
 
     [SerializeField] public BlocksData _data;
 
+    private AudioClip breakSFX;
     public float health { get; private set; }
     public float points { get; private set; }
 
@@ -21,6 +22,7 @@ public class Block : MonoBehaviour
     {
         health = _data.Health;
         points = _data.Points;
+        breakSFX = _data.BreakSFX;
         _gameScore = FindFirstObjectByType<GameScore>();
     }
 
@@ -84,6 +86,7 @@ public class Block : MonoBehaviour
                     Debug.LogWarning("No GameScore found in scene.", this);
                 }
 
+                AudioSource.PlayClipAtPoint(breakSFX, transform.position, 1);
                 Destroy(gameObject);
             }
         }

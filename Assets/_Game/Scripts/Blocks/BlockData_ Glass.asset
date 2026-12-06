@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: BlockData_ Glass
   m_EditorClassIdentifier: Assembly-CSharp::BlocksData
   <Health>k__BackingField: 1
+  <Points>k__BackingField: 100
+  <BreakSFX>k__BackingField: {fileID: 8300000, guid: b586f69e0345a834fafeccd6361d0909, type: 3}
