@@ -5,7 +5,7 @@ public class Block : MonoBehaviour
 {
     [SerializeField] public BlocksData _data;
 
-    private float health;
+    public float health;
 
     private void Awake()
     {
@@ -16,7 +16,14 @@ public class Block : MonoBehaviour
     {
         if(collision.gameObject.TryGetComponent(out Ball ball))
         {
-            health = health - ball.damage;
+            float startHealth = health;
+            float startBallDamage = ball.damage;
+            health = health - startBallDamage;
+            ball.damage -= startHealth;
+            if (ball.damage <= 0)
+            {
+                Destroy(ball.gameObject);
+            }
             Debug.Log(health);
             if(health <= 0)
             {

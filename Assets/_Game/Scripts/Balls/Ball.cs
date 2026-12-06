@@ -10,6 +10,7 @@ public class Ball : MonoBehaviour
     private PhysicsMaterial2D runtimeMaterial;
 
     public float damage;
+    public float health;
 
     private void Awake()
     {
@@ -17,6 +18,7 @@ public class Ball : MonoBehaviour
         ballCollider = GetComponent<Collider2D>();
 
         damage = _data.Damage;
+        health = _data.Health;
     }
 
     private void Start()
@@ -69,6 +71,18 @@ public class Ball : MonoBehaviour
 
         runtimeMaterial.bounciness = bounciness;
         runtimeMaterial.friction = friction;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.TryGetComponent(out Block block))
+        {
+            health = health - block.health;
+            if(damage <= 0)
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 
     private void OnDestroy()
