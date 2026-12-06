@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ad4793665a862142935769fa6a35977, type: 3}
   m_Name: BallData_Bouncy
   m_EditorClassIdentifier: Assembly-CSharp::BallsData
-  <Visuals>k__BackingField: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  <Visuals>k__BackingField: {fileID: 21300000, guid: e8b156d779ea73c47b738814d6740b5b, type: 3}
   <Name>k__BackingField: default
   <Damage>k__BackingField: 1
   <Health>k__BackingField: 1
