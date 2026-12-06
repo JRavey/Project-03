@@ -24,6 +24,7 @@ public class GameHUDController : MonoBehaviour
         DisableAllDisplays();
         _gameplayHUDVisualTree.style.display = DisplayStyle.Flex;
         RefreshBallView();
+        UpdateScoreDisplay(0);
     }
 
     private void DisableAllDisplays()
