@@ -16,6 +16,7 @@ public class GameController : MonoBehaviour
     [SerializeField] public GameHUDController _gameHUDController;
     [SerializeField] public GameScore _gameScore;
     [SerializeField] public BallManager _ballManager;
+    [SerializeField] public RotateToInput2D _launcherInput;
 
     private bool _gameEnded = false;
 
@@ -84,6 +85,7 @@ public class GameController : MonoBehaviour
                 _gameHUDController.UpdateHighScore(savedHighScore);
             }
 
+            _launcherInput.enabled = false;
             _gameHUDController.DisplayGameEndedMenu();
         }
     }

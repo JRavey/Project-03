@@ -565,6 +565,7 @@ MonoBehaviour:
   _gameHUDController: {fileID: 874574344}
   _gameScore: {fileID: 449960952}
   _ballManager: {fileID: 687933242}
+  _launcherInput: {fileID: 1785386177}
 --- !u!4 &449960950
 Transform:
   m_ObjectHideFlags: 0
