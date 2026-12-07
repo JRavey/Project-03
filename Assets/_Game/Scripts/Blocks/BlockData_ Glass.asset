@@ -15,3 +15,4 @@ MonoBehaviour:
   <Health>k__BackingField: 1
   <Points>k__BackingField: 100
   <BreakSFX>k__BackingField: {fileID: 8300000, guid: b586f69e0345a834fafeccd6361d0909, type: 3}
+  <BreakFX>k__BackingField: {fileID: 7321660593817703433, guid: 811c828f96661c547baf9b57c033f2bd, type: 3}

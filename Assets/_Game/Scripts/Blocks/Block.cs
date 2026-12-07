@@ -17,12 +17,14 @@ public class Block : MonoBehaviour
 
     private GameScore _gameScore;
     private bool _isDestroyed;
+    private ParticleSystem breakFX;
 
     private void Awake()
     {
         health = _data.Health;
         points = _data.Points;
         breakSFX = _data.BreakSFX;
+        breakFX = _data.BreakFX;
         _gameScore = FindFirstObjectByType<GameScore>();
     }
 
@@ -86,6 +88,7 @@ public class Block : MonoBehaviour
                     Debug.LogWarning("No GameScore found in scene.", this);
                 }
 
+                Instantiate(breakFX, transform.position, Quaternion.identity);
                 AudioSource.PlayClipAtPoint(breakSFX, transform.position, 1);
                 Destroy(gameObject);
             }

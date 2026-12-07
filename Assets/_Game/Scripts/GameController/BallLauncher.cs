@@ -12,6 +12,7 @@ public class BallLauncher : MonoBehaviour
     [Tooltip("Check this if your LaunchPoint's forward direction is its local UP (green arrow) instead of RIGHT (red arrow).")]
     [SerializeField] private bool useUpAxis = false;
 
+    [SerializeField] private ParticleSystem launchFX;
     [SerializeField] private AudioClip launchSFX;
 
     private void OnEnable()
@@ -50,6 +51,7 @@ public class BallLauncher : MonoBehaviour
         Vector3 spawnPosition = LaunchPoint.transform.position;
         spawnPosition.z = 0f;
 
+        Instantiate(launchFX, spawnPosition, Quaternion.identity);
         AudioSource.PlayClipAtPoint(launchSFX, transform.position, 1);
         Ball spawnedBall = Instantiate(nextBallPrefab, spawnPosition, LaunchPoint.transform.rotation);
 
