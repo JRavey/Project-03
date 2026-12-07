@@ -21,6 +21,8 @@ public class GameEndedState : State
         Debug.Log("Listen for Player Inputs");
         Debug.Log("Display Game End Screen");
 
+        SaveManager.Instance.Load();
+
         _controller.GameHUDController.UpdateEndScore(_controller.GameScore.Score);
 
         if(_controller.GameScore.Score > SaveManager.Instance.ActiveSaveData.Score)
@@ -29,9 +31,8 @@ public class GameEndedState : State
         }
 
         _controller.GameHUDController.UpdateHighScore(SaveManager.Instance.ActiveSaveData.Score);
-        SaveManager.Instance.Save();
         _controller.GameHUDController.DisplayGameEndedMenu();
-        
+        SaveManager.Instance.Save();
     }
 
     public override void Exit()
@@ -47,13 +48,5 @@ public class GameEndedState : State
     public override void Tick()
     {
         base.Tick();
-
-        // get player input to go to main manu
-        /*if (_controller.Input.IsSpacePressed == true)
-        {
-            Debug.Log("To Main Menu");
-            SceneManager.LoadScene("MainMenu");
-            //reload level, change back to SetupState, etc.
-        }*/
     }
 }

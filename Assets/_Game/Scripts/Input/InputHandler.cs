@@ -32,7 +32,6 @@ public class InputHandler : MonoBehaviour
 
     private void OnTouchPerformed(InputAction.CallbackContext context)
     {
-        Debug.Log("Touch");
         // change our public bool
         TouchHeld = true;
         // read position from our input action
@@ -43,17 +42,14 @@ public class InputHandler : MonoBehaviour
         TouchCurrentPosition = TouchPosition;
         // send event notification for listeners
         TouchStarted?.Invoke(TouchPosition);
-        Debug.Log("Touch Start Pos: " + TouchStartPosition);
     }
 
     private void OnTouchCancelled(InputAction.CallbackContext context)
     {
-        Debug.Log("Released");
         // revert our publuc bool
         TouchHeld = false;
         // send notification for listeners of last known position
         TouchEnded?.Invoke(TouchCurrentPosition);
-        Debug.Log("Touch End Pos: " + TouchCurrentPosition);
         // clear out touch positions when there's no input
         TouchStartPosition = Vector2.zero;
         TouchCurrentPosition = Vector2.zero;

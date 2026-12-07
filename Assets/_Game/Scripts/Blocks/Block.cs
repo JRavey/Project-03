@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Collider2D))]
 public class Block : MonoBehaviour
@@ -19,17 +20,27 @@ public class Block : MonoBehaviour
     private bool _isDestroyed;
     private ParticleSystem breakFX;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        _activeBlockCount = 0;
+        _isQuittingOrUnloading = false;
+    }
+
     private void Awake()
     {
         health = _data.Health;
         points = _data.Points;
         breakSFX = _data.BreakSFX;
         breakFX = _data.BreakFX;
-        _gameScore = FindFirstObjectByType<GameScore>();
+        _gameScore = FindFirstObjectByType<GameScore>(FindObjectsInactive.Include);
     }
 
     private void OnEnable()
     {
+        SceneManager.sceneUnloaded += HandleSceneUnloaded;
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+
         if (!_isQuittingOrUnloading)
         {
             _activeBlockCount++;
@@ -38,6 +49,9 @@ public class Block : MonoBehaviour
 
     private void OnDisable()
     {
+        SceneManager.sceneUnloaded -= HandleSceneUnloaded;
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+
         if (_isQuittingOrUnloading)
         {
             return;
@@ -49,6 +63,17 @@ public class Block : MonoBehaviour
         {
             OnAllBlocksDestroyed?.Invoke();
         }
+    }
+
+    private static void HandleSceneUnloaded(Scene scene)
+    {
+        _isQuittingOrUnloading = true;
+        _activeBlockCount = 0;
+    }
+
+    private static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        _isQuittingOrUnloading = false;
     }
 
     private void OnApplicationQuit()
@@ -67,13 +92,7 @@ public class Block : MonoBehaviour
             health = health - startBallDamage;
             ball.damage -= startHealth;
 
-            if (ball.damage <= 0)
-            {
-                Destroy(ball.gameObject);
-            }
-
-            Debug.Log(health);
-
+            // 1. Award points and destroy the block FIRST
             if (health <= 0)
             {
                 _isDestroyed = true;
@@ -88,9 +107,23 @@ public class Block : MonoBehaviour
                     Debug.LogWarning("No GameScore found in scene.", this);
                 }
 
-                Instantiate(breakFX, transform.position, Quaternion.identity);
-                AudioSource.PlayClipAtPoint(breakSFX, transform.position, 1);
+                if (breakFX != null)
+                {
+                    Instantiate(breakFX, transform.position, Quaternion.identity);
+                }
+
+                if (breakSFX != null)
+                {
+                    AudioSource.PlayClipAtPoint(breakSFX, transform.position, 1);
+                }
+
                 Destroy(gameObject);
+            }
+
+            // 2. Destroy the ball AFTER points have already been added
+            if (ball.damage <= 0)
+            {
+                Destroy(ball.gameObject);
             }
         }
     }

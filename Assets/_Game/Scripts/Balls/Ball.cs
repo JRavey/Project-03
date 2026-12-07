@@ -77,7 +77,6 @@ public class Ball : MonoBehaviour
         }
 
         spriteRenderer.sprite = _data.Visuals;
-        Debug.Log(_data.Name + " deals: " + _data.Damage);
         ApplyPhysicsMaterialFromData();
     }
 

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,6 +8,7 @@ public class GameController : MonoBehaviour
 
     [Header("Game Date")]
     [SerializeField] private float _tapLimitDuration = 2.5f;
+    [SerializeField] private float _endScoreSettleDelay = 0.1f;
 
     [Header("Dependencies")]
     [SerializeField] public Unit _playerUnitPrefab;
@@ -19,7 +21,10 @@ public class GameController : MonoBehaviour
     [SerializeField] public RotateToInput2D _launcherInput;
 
     private bool _gameEnded = false;
+    private bool _endSequenceQueued = false;
+    private float _lastScoreTime = 0f;
 
+    public bool IsGameEnded => _gameEnded;
     public float TapLimitDuration => _tapLimitDuration;
     public Unit PlayerUnitPrefab => _playerUnitPrefab;
     public Transform PlayerUnitSpawnLocation => _playerUnitSpawnLocation;
@@ -31,31 +36,61 @@ public class GameController : MonoBehaviour
 
     private void OnEnable()
     {
-        Block.OnAllBlocksDestroyed += HandleGameEnded;
+        Block.OnAllBlocksDestroyed += QueueGameEnded;
+        GameScore.OnScored += HandleScoreUpdated;
 
         if (_ballManager != null)
         {
-            _ballManager.OnOutOfBalls += HandleGameEnded;
+            _ballManager.OnOutOfBalls += QueueGameEnded;
         }
     }
 
     private void OnDisable()
     {
-        Block.OnAllBlocksDestroyed -= HandleGameEnded;
+        Block.OnAllBlocksDestroyed -= QueueGameEnded;
+        GameScore.OnScored -= HandleScoreUpdated;
 
         if (_ballManager != null)
         {
-            _ballManager.OnOutOfBalls -= HandleGameEnded;
+            _ballManager.OnOutOfBalls -= QueueGameEnded;
         }
     }
 
     private void Start()
     {
-        // In case the scene starts with zero active balls and an empty gameBalls list
         if (_ballManager != null && _ballManager.HasNoBallsRemaining())
         {
-            HandleGameEnded();
+            QueueGameEnded();
         }
+    }
+
+    private void HandleScoreUpdated(int newScore)
+    {
+        _lastScoreTime = Time.unscaledTime;
+    }
+
+    private void QueueGameEnded()
+    {
+        if (_gameEnded || _endSequenceQueued)
+        {
+            return;
+        }
+
+        _endSequenceQueued = true;
+        StartCoroutine(FinalizeGameEndedWhenSettled());
+    }
+
+    private IEnumerator FinalizeGameEndedWhenSettled()
+    {
+        // Wait at least one frame so same-frame score calls run
+        yield return null;
+
+        while (Time.unscaledTime - _lastScoreTime < _endScoreSettleDelay)
+        {
+            yield return null;
+        }
+
+        HandleGameEnded();
     }
 
     private void HandleGameEnded()
@@ -66,27 +101,28 @@ public class GameController : MonoBehaviour
         }
 
         _gameEnded = true;
+        _endSequenceQueued = false;
+
+        if (_launcherInput != null)
+        {
+            _launcherInput.enabled = false;
+        }
 
         if (_gameHUDController != null)
         {
-            if (_gameScore != null)
+            int finalScore = _gameScore != null ? _gameScore.Score : 0;
+            int savedHighScore = PlayerPrefs.GetInt(HighScoreKey, 0);
+
+            if (finalScore > savedHighScore)
             {
-                int finalScore = _gameScore.Score;
-                int savedHighScore = PlayerPrefs.GetInt(HighScoreKey, 0);
-
-                if (finalScore > savedHighScore)
-                {
-                    savedHighScore = finalScore;
-                    PlayerPrefs.SetInt(HighScoreKey, savedHighScore);
-                    PlayerPrefs.Save();
-                }
-
-                _gameHUDController.UpdateEndScore(finalScore);
-                _gameHUDController.UpdateHighScore(savedHighScore);
+                savedHighScore = finalScore;
+                //PlayerPrefs.SetInt(HighScoreKey, savedHighScore);
+                //PlayerPrefs.Save();
             }
 
-            _launcherInput.enabled = false;
-            _gameHUDController.DisplayGameEndedMenu();
+            //_gameHUDController.UpdateEndScore(finalScore);
+            //_gameHUDController.UpdateHighScore(savedHighScore);
+            //_gameHUDController.DisplayGameEndedMenu();
         }
     }
 

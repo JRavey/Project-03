@@ -9,12 +9,9 @@ public class GameScore : MonoBehaviour
 
     public int Score => _score;
 
-    
-
     public void AddScore(int amount)
     {
         _score += amount;
-
         OnScored?.Invoke(_score);
     }
 }
